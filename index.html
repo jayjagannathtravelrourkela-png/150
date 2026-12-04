@@ -21,6 +21,16 @@
       flex-direction: column;
       align-items: center;
       padding: 20px 14px 32px;
+      overflow-x: hidden;
+    }
+
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
     }
 
     .container {
@@ -29,20 +39,33 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(245, 196, 81, 0.35), 0 6px 20px rgba(0, 0, 0, 0.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(253, 224, 71, 0.7), 0 8px 24px rgba(0, 0, 0, 0.55);
+        transform: scale(1.03);
+      }
     }
 
     .brand-logo-wrap {
-      width: 72px;
-      height: 72px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      background: #071324;
-      border: 2.5px solid #e5b94c;
-      box-shadow: 0 6px 20px rgba(229, 185, 76, 0.28);
+      background: #061224;
+      border: 2.5px solid #f5c451;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 12px;
       overflow: hidden;
+      animation: logoPulse 3.2s ease-in-out infinite;
     }
 
     .vip-badge {
@@ -125,7 +148,7 @@
     .scratch-stage {
       position: relative;
       width: 100%;
-      min-height: 395px;
+      min-height: 405px;
       border-radius: 15px;
       overflow: hidden;
       background: #fdfbf7;
@@ -135,7 +158,7 @@
 
     .reward-content {
       width: 100%;
-      min-height: 395px;
+      min-height: 405px;
       padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
@@ -370,23 +393,32 @@
   </style>
 </head>
 <body>
+  <canvas id="celebrationCanvas"></canvas>
+
   <div class="container">
     <div class="brand-logo-wrap" aria-hidden="true">
-      <svg width="62" height="62" viewBox="0 0 100 100">
+      <svg width="82" height="82" viewBox="0 0 120 120">
         <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0ea5e9"/>
-            <stop offset="100%" stop-color="#0369a1"/>
+          <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#fde047"/>
+          </linearGradient>
+          <linearGradient id="skyRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
           </linearGradient>
         </defs>
-        <circle cx="50" cy="50" r="46" fill="#071324" stroke="#f59e0b" stroke-width="3"/>
-        <circle cx="50" cy="44" r="24" fill="none" stroke="url(#skyGrad)" stroke-width="2.5"/>
-        <path d="M24 52 Q50 74 78 44" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
-        <polygon points="78,44 70,43 74,50" fill="#f59e0b"/>
-        <path d="M36 46 L64 33 L56 49 L62 55 L50 51 L41 58 L44 48 Z" fill="#38bdf8"/>
-        <rect x="14" y="63" width="72" height="12" rx="3" fill="#dc2626"/>
-        <text x="50" y="71.5" text-anchor="middle" fill="#ffffff" font-size="7.3" font-weight="800" font-family="Arial, sans-serif">JAY JAGANNATH</text>
-        <text x="50" y="83" text-anchor="middle" fill="#fde047" font-size="5.5" font-weight="700" font-family="Arial, sans-serif">TRAVELS ROURKELA</text>
+        <circle cx="60" cy="60" r="56" fill="#061224" stroke="url(#goldRing)" stroke-width="3.5"/>
+        <circle cx="60" cy="60" r="51" fill="none" stroke="rgba(253,224,71,0.35)" stroke-width="1"/>
+        <circle cx="60" cy="46" r="24" fill="rgba(14,165,233,0.12)" stroke="url(#skyRing)" stroke-width="3"/>
+        <path d="M40 48 L76 31 L65 51 L73 59 L58 53 L47 62 L51 50 Z" fill="#ffffff"/>
+        <path d="M40 48 L76 31 L60 48 Z" fill="#38bdf8"/>
+        <path d="M24 58 Q60 85 95 45" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+        <polygon points="97,42 86,43 93,52" fill="#fbbf24"/>
+        <rect x="12" y="72" width="96" height="16" rx="4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+        <text x="60" y="83.2" text-anchor="middle" fill="#ffffff" font-size="9.4" font-weight="900" letter-spacing="0.4" font-family="Arial, sans-serif">JAY JAGANNATH</text>
+        <text x="60" y="99.5" text-anchor="middle" fill="#fde047" font-size="7.2" font-weight="800" letter-spacing="0.6" font-family="Arial, sans-serif">TRAVELS ROURKELA</text>
       </svg>
     </div>
 
@@ -570,19 +602,178 @@
       const unlockHint = document.getElementById("unlockHint");
       const revealPercentEl = document.getElementById("revealPercent");
 
+      const maskCanvas = document.createElement("canvas");
+      const maskCtx = maskCanvas.getContext("2d");
+
       let isDrawing = false;
       let isRevealed = false;
       let strokeCount = 0;
+      let stageW = 340;
+      let stageH = 405;
+      let animStart = performance.now();
 
-      function initFoil() {
+      function setupCanvases() {
         const rect = stage.getBoundingClientRect();
+        stageW = rect.width;
+        stageH = rect.height;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.scale(dpr, dpr);
 
-        const w = rect.width;
-        const h = rect.height;
+        canvas.width = stageW * dpr;
+        canvas.height = stageH * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        maskCanvas.width = stageW * dpr;
+        maskCanvas.height = stageH * dpr;
+        maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        maskCtx.globalCompositeOperation = "source-over";
+        maskCtx.fillStyle = "#000000";
+        maskCtx.fillRect(0, 0, stageW, stageH);
+      }
+
+      function drawCenterEmblem(context, cx, cy, now) {
+        context.save();
+        const pulse = 1 + Math.sin(now * 0.004) * 0.025;
+        context.translate(cx, cy);
+        context.scale(pulse, pulse);
+
+        context.shadowColor = "rgba(8, 22, 43, 0.45)";
+        context.shadowBlur = 12;
+        context.beginPath();
+        context.arc(0, 0, 56, 0, Math.PI * 2);
+        context.fillStyle = "#061224";
+        context.fill();
+        context.shadowBlur = 0;
+
+        context.lineWidth = 3.5;
+        context.strokeStyle = "#fde047";
+        context.stroke();
+
+        context.beginPath();
+        context.arc(0, 0, 51, 0, Math.PI * 2);
+        context.lineWidth = 1;
+        context.strokeStyle = "rgba(253, 224, 71, 0.4)";
+        context.stroke();
+
+        context.beginPath();
+        context.arc(0, -13, 23, 0, Math.PI * 2);
+        context.fillStyle = "rgba(14, 165, 233, 0.14)";
+        context.fill();
+        context.lineWidth = 2.6;
+        context.strokeStyle = "#38bdf8";
+        context.stroke();
+
+        context.fillStyle = "#ffffff";
+        context.beginPath();
+        context.moveTo(-18, -11);
+        context.lineTo(15, -26);
+        context.lineTo(5, -8);
+        context.lineTo(12, -1);
+        context.lineTo(-2, -6);
+        context.lineTo(-12, 2);
+        context.lineTo(-8, -9);
+        context.closePath();
+        context.fill();
+
+        context.fillStyle = "#38bdf8";
+        context.beginPath();
+        context.moveTo(-18, -11);
+        context.lineTo(15, -26);
+        context.lineTo(0, -11);
+        context.closePath();
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(-34, -2);
+        context.quadraticCurveTo(0, 23, 33, -14);
+        context.strokeStyle = "#fbbf24";
+        context.lineWidth = 4;
+        context.lineCap = "round";
+        context.stroke();
+
+        context.fillStyle = "#fbbf24";
+        context.beginPath();
+        context.moveTo(36, -18);
+        context.lineTo(25, -16);
+        context.lineTo(32, -8);
+        context.closePath();
+        context.fill();
+
+        roundRect(context, -45, 11, 90, 15, 4);
+        context.fillStyle = "#dc2626";
+        context.fill();
+        context.lineWidth = 1;
+        context.strokeStyle = "#ffffff";
+        context.stroke();
+
+        context.fillStyle = "#ffffff";
+        context.font = "900 8.6px Arial, sans-serif";
+        context.textAlign = "center";
+        context.fillText("JAY JAGANNATH", 0, 21.5);
+
+        context.fillStyle = "#fde047";
+        context.font = "800 6.8px Arial, sans-serif";
+        context.fillText("TRAVELS ROURKELA", 0, 36);
+
+        context.restore();
+      }
+
+      function drawCar(context, x, y) {
+        context.save();
+        context.translate(x, y);
+        roundRect(context, -14, -3, 28, 8.5, 3);
+        context.fillStyle = "#fde047";
+        context.fill();
+
+        context.fillStyle = "#f59e0b";
+        context.beginPath();
+        context.moveTo(-9, -3);
+        context.lineTo(-4.5, -9.5);
+        context.lineTo(5.5, -9.5);
+        context.lineTo(9.5, -3);
+        context.closePath();
+        context.fill();
+
+        context.fillStyle = "#0b1e38";
+        context.fillRect(-3.5, -8, 7, 3.8);
+
+        context.fillStyle = "#ffffff";
+        context.beginPath();
+        context.arc(-7.5, 5.5, 3.2, 0, Math.PI * 2);
+        context.arc(7.5, 5.5, 3.2, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+
+      function drawPlane(context, x, y) {
+        context.save();
+        context.translate(x, y);
+        context.fillStyle = "#38bdf8";
+        context.beginPath();
+        context.moveTo(14, 0);
+        context.lineTo(-10, -8.5);
+        context.lineTo(-4.5, 0);
+        context.lineTo(-10, 8.5);
+        context.closePath();
+        context.fill();
+
+        context.fillStyle = "#ffffff";
+        context.beginPath();
+        context.moveTo(4.5, 0);
+        context.lineTo(-3, -11.5);
+        context.lineTo(-1, 0);
+        context.lineTo(-3, 11.5);
+        context.closePath();
+        context.fill();
+        context.restore();
+      }
+
+      function renderFoilFrame(now) {
+        if (isRevealed) return;
+        const w = stageW;
+        const h = stageH;
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, w, h);
 
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, "#c89626");
@@ -606,70 +797,70 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(12, 12, w - 24, h - 24);
 
-        const cx = w / 2;
-        const cy = h * 0.42;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
-        ctx.fillStyle = "#08162b";
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#fde047";
-        ctx.stroke();
+        drawCenterEmblem(ctx, w / 2, h * 0.39, now);
 
-        ctx.beginPath();
-        ctx.arc(cx, cy - 5, 21, 0, Math.PI * 2);
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = "#dc2626";
-        ctx.fillRect(cx - 33, cy + 12, 66, 11);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 6.8px Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("JAY JAGANNATH", cx, cy + 20);
-        ctx.fillStyle = "#fde047";
-        ctx.font = "bold 5.5px Arial, sans-serif";
-        ctx.fillText("TRAVEL ROURKELA", cx, cy + 30);
-        ctx.restore();
-
-        const pillW = Math.min(260, w - 48);
-        const pillH = 34;
+        const pillW = Math.min(272, w - 40);
+        const pillH = 38;
         const pillX = (w - pillW) / 2;
-        const pillY = h * 0.65;
+        const pillY = h * 0.64;
 
         ctx.fillStyle = "#0b1e38";
-        roundRect(ctx, pillX, pillY, pillW, pillH, 17);
+        roundRect(ctx, pillX, pillY, pillW, pillH, 19);
         ctx.fill();
-
-        ctx.setLineDash([6, 5]);
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(pillX + 18, pillY + pillH / 2);
-        ctx.lineTo(pillX + pillW - 42, pillY + pillH / 2);
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
+        ctx.lineWidth = 1.4;
         ctx.stroke();
-        ctx.setLineDash([]);
 
-        ctx.fillStyle = "#38bdf8";
-        ctx.font = "bold 16px Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("✈", pillX + pillW - 24, pillY + pillH / 2 + 6);
+        const trackStart = pillX + 24;
+        const trackEnd = pillX + pillW - 24;
+        const trackY = pillY + pillH / 2;
+        const cycleDuration = 4400;
+        const t = ((now - animStart) % cycleDuration) / cycleDuration;
 
-        const btnW = Math.min(276, w - 36);
-        const btnH = 30;
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.4;
+
+        if (t < 0.5) {
+          const p = t / 0.5;
+          const carX = trackStart + (trackEnd - trackStart) * p;
+          ctx.beginPath();
+          ctx.moveTo(trackStart, trackY);
+          ctx.lineTo(Math.max(trackStart, carX - 15), trackY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawCar(ctx, carX, trackY);
+        } else {
+          const p = (t - 0.5) / 0.5;
+          const planeX = trackStart + (trackEnd - trackStart) * p;
+          ctx.beginPath();
+          ctx.moveTo(Math.min(trackEnd, planeX + 13), trackY);
+          ctx.lineTo(trackEnd, trackY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawPlane(ctx, planeX, trackY);
+        }
+        ctx.restore();
+
+        const btnW = Math.min(280, w - 32);
+        const btnH = 31;
         const btnX = (w - btnW) / 2;
         const btnY = h * 0.80;
 
         ctx.fillStyle = "#0b1e38";
-        roundRect(ctx, btnX, btnY, btnW, btnH, 15);
+        roundRect(ctx, btnX, btnY, btnW, btnH, 15.5);
         ctx.fill();
 
         ctx.fillStyle = "#fde047";
         ctx.font = "bold 10.5px Arial, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("RUB GOLDEN FOIL TO UNLOCK VIP CREDIT", w / 2, btnY + 19);
+        ctx.fillText("RUB GOLDEN FOIL TO UNLOCK VIP CREDIT", w / 2, btnY + 19.5);
+
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.drawImage(maskCanvas, 0, 0, w, h);
+
+        requestAnimationFrame(renderFoilFrame);
       }
 
       function roundRect(context, x, y, width, height, radius) {
@@ -700,10 +891,10 @@
         if (!isDrawing || isRevealed) return;
         e.preventDefault();
         const pos = getPos(e);
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
-        ctx.fill();
+        maskCtx.globalCompositeOperation = "destination-out";
+        maskCtx.beginPath();
+        maskCtx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+        maskCtx.fill();
 
         strokeCount++;
         if (strokeCount % 6 === 0) {
@@ -711,9 +902,86 @@
         }
       }
 
+      function launchTwinklingStars() {
+        const cCanvas = document.getElementById("celebrationCanvas");
+        const cCtx = cCanvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        cCanvas.width = vw * dpr;
+        cCanvas.height = vh * dpr;
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ["#fde047", "#f59e0b", "#ffffff", "#38bdf8", "#fb7185", "#4ade80"];
+        const stars = [];
+        for (let i = 0; i < 85; i++) {
+          stars.push({
+            x: Math.random() * vw,
+            y: -20 - Math.random() * (vh * 0.6),
+            size: 5 + Math.random() * 8.5,
+            vy: 1.8 + Math.random() * 2.8,
+            vx: (Math.random() - 0.5) * 1.4,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.08,
+            twinklePhase: Math.random() * Math.PI * 2,
+            color: colors[i % colors.length],
+            isSparkle: i % 2 === 0
+          });
+        }
+
+        const startTime = performance.now();
+        const duration = 5500;
+
+        function drawStarShape(context, r, points) {
+          context.beginPath();
+          for (let i = 0; i < points * 2; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.42;
+            const ang = (i * Math.PI) / points;
+            const px = Math.cos(ang) * rad;
+            const py = Math.sin(ang) * rad;
+            if (i === 0) context.moveTo(px, py);
+            else context.lineTo(px, py);
+          }
+          context.closePath();
+          context.fill();
+        }
+
+        function animateStars(now) {
+          const elapsed = now - startTime;
+          if (elapsed > duration) {
+            cCtx.clearRect(0, 0, vw, vh);
+            return;
+          }
+          const globalAlpha = elapsed > duration - 1200 ? (duration - elapsed) / 1200 : 1;
+          cCtx.clearRect(0, 0, vw, vh);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.x += s.vx + Math.sin(now * 0.003 + i) * 0.4;
+            s.y += s.vy;
+            s.rot += s.vRot;
+            const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.009 + s.twinklePhase));
+
+            cCtx.save();
+            cCtx.translate(s.x, s.y);
+            cCtx.rotate(s.rot);
+            cCtx.globalAlpha = globalAlpha * twinkle;
+            cCtx.fillStyle = s.color;
+            cCtx.shadowColor = s.color;
+            cCtx.shadowBlur = 12;
+            drawStarShape(cCtx, s.size, s.isSparkle ? 4 : 5);
+            cCtx.restore();
+          }
+
+          requestAnimationFrame(animateStars);
+        }
+
+        requestAnimationFrame(animateStars);
+      }
+
       function checkRevealProgress() {
         if (isRevealed) return;
-        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const imgData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
         let cleared = 0;
         const totalSamples = Math.floor(imgData.length / 64);
         for (let i = 3; i < imgData.length; i += 64) {
@@ -728,6 +996,7 @@
           unlockHint.textContent = "✓ VIP Credit Unlocked!";
           unlockHint.classList.add("unlocked");
           revealPercentEl.textContent = "100% Revealed";
+          launchTwinklingStars();
         }
       }
 
@@ -739,7 +1008,8 @@
       canvas.addEventListener("touchmove", scratch, { passive: false });
       canvas.addEventListener("touchend", function () { isDrawing = false; });
 
-      initFoil();
+      setupCanvases();
+      requestAnimationFrame(renderFoilFrame);
     })();
   </script>
 </body>
