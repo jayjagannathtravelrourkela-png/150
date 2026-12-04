@@ -1,27 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Jay Jagannath Travels Rourkela — VIP Privilege Pass</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <title>VIP Privilege Card • Jay Jagannath Travels Rourkela</title>
   <style>
-    :root {
-      --navy-deep: #060E20;
-      --navy-mid: #0C1A36;
-      --navy-card: #0E1E3F;
-      --gold-bright: #F7D468;
-      --gold-primary: #F5C451;
-      --gold-deep: #D49B27;
-      --cream-bg: #FFFDF7;
-      --cream-soft: #FAF5E8;
-      --crimson-stamp: #B91C1C;
-      --text-dark: #0F172A;
-      --whatsapp-green: #16A34A;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -31,186 +14,167 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #162B56 0%, var(--navy-deep) 65%);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #F8FAFC;
+      background: radial-gradient(circle at top, #132d52 0%, #09172b 65%, #06101f 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 28px 14px 40px;
-      overflow-x: hidden;
+      padding: 20px 14px 32px;
     }
 
-    .app-shell {
+    .container {
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* Top Brand Header */
-    .brand-header {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding-top: 6px;
-      margin-bottom: 18px;
-    }
-
-    .header-logo-ring {
-      width: 78px;
-      height: 78px;
+    .brand-logo-wrap {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #FFF0B3 0%, var(--gold-primary) 50%, var(--gold-deep) 100%);
-      box-shadow: 0 0 24px rgba(245, 196, 81, 0.45), 0 8px 20px rgba(0, 0, 0, 0.55);
-      margin-bottom: 12px;
+      background: #071324;
+      border: 2.5px solid #e5b94c;
+      box-shadow: 0 6px 20px rgba(229, 185, 76, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
     }
 
-    .header-logo-ring canvas {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .vip-pill {
+    .vip-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      background: rgba(229, 185, 76, 0.14);
+      border: 1px solid rgba(229, 185, 76, 0.45);
+      color: #f6d57e;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(245, 196, 81, 0.22), rgba(212, 155, 39, 0.34));
-      border: 1px solid rgba(245, 196, 81, 0.55);
-      color: var(--gold-bright);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
 
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: 0.04em;
-      color: #FFFFFF;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    .main-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      line-height: 1.28;
       margin-bottom: 6px;
     }
 
-    .brand-subtitle {
+    .subtitle {
       font-size: 12.5px;
+      color: #cbd5e1;
+      text-align: center;
       line-height: 1.45;
-      color: #CBD5E1;
-      max-width: 330px;
+      max-width: 340px;
+      margin-bottom: 18px;
     }
 
-    /* Main Privilege Card */
     .privilege-card {
       width: 100%;
-      background: linear-gradient(180deg, #102347 0%, #09152C 100%);
-      border: 1.5px solid rgba(245, 196, 81, 0.48);
-      border-radius: 22px;
+      background: linear-gradient(180deg, #102442 0%, #0b192f 100%);
+      border: 1.5px solid rgba(229, 185, 76, 0.42);
+      border-radius: 20px;
       padding: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .card-top-meta {
+    .card-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 6px 12px;
+      padding: 2px 4px 12px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.7px;
     }
 
-    .verified-badge {
+    .verified-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--gold-bright);
+      color: #4ade80;
     }
 
-    .verified-dot {
+    .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22C55E;
-      box-shadow: 0 0 8px #22C55E;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
     }
 
-    .serial-no {
-      font-family: 'Space Mono', monospace;
-      color: #E2E8F0;
-      font-size: 11px;
+    .serial-number {
+      color: #e2e8f0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    /* Scratch + Reward Stage */
     .scratch-stage {
       position: relative;
       width: 100%;
-      border-radius: 16px;
+      min-height: 395px;
+      border-radius: 15px;
       overflow: hidden;
-      background: var(--cream-bg);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      background: #fdfbf7;
+      border: 1.5px solid #e5b94c;
+      box-shadow: inset 0 0 0 1px rgba(180, 130, 30, 0.15);
     }
 
-    /* Revealed Reward Layer */
-    .reward-layer {
+    .reward-content {
       width: 100%;
-      background: var(--cream-bg);
-      border: 2px solid #E6C775;
-      border-radius: 16px;
+      min-height: 395px;
       padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       text-align: center;
-      position: relative;
+      color: #0f172a;
+      background: radial-gradient(circle at top, #ffffff 0%, #f9f5eb 100%);
     }
 
-    .reward-kicker {
-      font-size: 10.5px;
+    .reward-header {
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.16em;
-      color: #9A6B16;
+      letter-spacing: 1.4px;
+      color: #9a6b16;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    /* 156x156 Crimson Rubber Stamp + Cream-Haloed Amount */
-    .stamp-amount-stage {
+    .stamp-wrapper {
       position: relative;
-      width: 176px;
-      height: 164px;
+      width: 158px;
+      height: 158px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 2px 0 8px;
+      margin: 2px auto 6px;
     }
 
-    .rubber-stamp-svg {
+    .stamp-svg {
       position: absolute;
-      width: 156px;
-      height: 156px;
-      transform: rotate(-12deg);
-      opacity: 0.88;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-8deg);
       pointer-events: none;
-      filter: drop-shadow(0 1px 1px rgba(185, 28, 28, 0.15));
     }
 
-    .amount-overlay {
+    .stamp-center-text {
       position: relative;
       z-index: 2;
       display: flex;
@@ -219,72 +183,53 @@
       justify-content: center;
     }
 
-    .reward-amount {
-      font-size: 46px;
-      font-weight: 800;
+    .credit-amount {
+      font-size: 40px;
+      font-weight: 900;
+      color: #0b192c;
       line-height: 1;
-      color: #0B132B;
-      letter-spacing: -0.02em;
-      text-shadow:
-        0 0 8px #FFFDF7,
-        0 0 14px #FFFDF7,
-        0 0 20px #FFFDF7,
-        2px 2px 0 #FFFDF7,
-        -2px -2px 0 #FFFDF7,
-        2px -2px 0 #FFFDF7,
-        -2px 2px 0 #FFFDF7;
+      letter-spacing: -0.5px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
-    .reward-label {
-      margin-top: 4px;
-      font-size: 11.5px;
+    .credit-amount.small-digits {
+      font-size: 32px;
+    }
+
+    .credit-label {
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.16em;
-      color: #1E293B;
+      letter-spacing: 1px;
+      color: #475569;
+      margin-top: 3px;
       text-transform: uppercase;
-      text-shadow:
-        0 0 6px #FFFDF7,
-        0 0 12px #FFFDF7,
-        1.5px 1.5px 0 #FFFDF7,
-        -1.5px -1.5px 0 #FFFDF7;
     }
 
-    /* Voucher Code Box */
     .code-box {
       width: 100%;
-      background: #FFF9EB;
-      border: 1.5px dashed #D49B27;
-      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px dashed #d4a338;
+      border-radius: 10px;
       padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      margin: 6px 0 8px;
     }
 
-    .code-text-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748B;
-    }
-
-    .code-value {
-      font-family: 'Space Mono', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      color: #0F172A;
-      letter-spacing: 0.04em;
+    .code-text {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.4px;
     }
 
     .copy-btn {
-      background: #0F1E3D;
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      border-radius: 8px;
+      background: #0f223d;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 700;
@@ -292,89 +237,82 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: background 0.2s;
     }
 
     .copy-btn:active {
-      transform: scale(0.96);
+      background: #1e3a63;
     }
 
-    /* Terms & Conditions Ticket Box */
     .terms-box {
       width: 100%;
-      background: var(--cream-soft);
-      border: 1px solid #EAD7A4;
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: #f5efe0;
+      border: 1px solid #e6d7b5;
+      border-radius: 10px;
+      padding: 9px 11px;
       text-align: left;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .terms-heading {
-      font-size: 10.5px;
+    .terms-title {
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: #85580C;
+      letter-spacing: 0.9px;
+      color: #8c5e10;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .terms-list {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.42;
     }
 
     .terms-list li {
       position: relative;
-      padding-left: 13px;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: #334155;
-      font-weight: 500;
+      padding-left: 11px;
+      margin-bottom: 3px;
+    }
+
+    .terms-list li:last-child {
+      margin-bottom: 0;
     }
 
     .terms-list li::before {
       content: "•";
       position: absolute;
       left: 0;
-      top: 0;
-      color: #B45309;
-      font-weight: 800;
+      color: #b47b18;
+      font-weight: 900;
     }
 
-    /* Action Buttons after reveal */
-    .claim-actions {
+    .btn-whatsapp {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .whatsapp-claim-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
-      color: #FFFFFF;
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 11px 14px;
-      font-size: 13.5px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+      text-decoration: none;
+      margin-bottom: 7px;
     }
 
-    .share-family-btn {
+    .btn-share {
       width: 100%;
-      background: #FFFDF7;
-      color: #0F1E3D;
-      border: 1.5px solid #D49B27;
-      border-radius: 11px;
+      background: #ffffff;
+      color: #0f223d;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       padding: 9px 14px;
       font-size: 12.5px;
       font-weight: 700;
@@ -382,22 +320,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-    }
-
-    /* Interactive Foil Cover Overlay */
-    .foil-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: opacity 0.55s ease;
-    }
-
-    .foil-overlay.revealed {
-      opacity: 0;
-      pointer-events: none;
+      gap: 6px;
     }
 
     #scratchCanvas {
@@ -405,1012 +328,419 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-      touch-action: none;
+      z-index: 10;
       cursor: grab;
+      touch-action: none;
+      transition: opacity 0.45s ease;
     }
 
-    /* Decorative Logo + Car/Plane Animation Layer on Foil */
-    .foil-art-layer {
-      position: absolute;
-      inset: 0;
+    #scratchCanvas.revealed {
+      opacity: 0;
       pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      transition: opacity 0.25s ease;
     }
 
-    .foil-logo-badge {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #FFF3B8 0%, var(--gold-primary) 50%, #B87D14 100%);
-      box-shadow: 0 0 28px rgba(247, 212, 104, 0.7), 0 10px 24px rgba(0, 0, 0, 0.55);
-      margin-bottom: 14px;
-      animation: pulseHalo 2.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseHalo {
-      0%, 100% { box-shadow: 0 0 22px rgba(247, 212, 104, 0.65), 0 10px 24px rgba(0, 0, 0, 0.55); }
-      50% { box-shadow: 0 0 36px rgba(255, 240, 179, 0.95), 0 12px 28px rgba(0, 0, 0, 0.65); }
-    }
-
-    .foil-logo-badge canvas {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-
-    /* Car Writes SCRATCH & Plane Erases SCRATCH Runway */
-    .runway-strip {
-      position: relative;
-      width: 92%;
-      max-width: 290px;
-      height: 44px;
-      background: linear-gradient(180deg, #071226 0%, #0E2247 100%);
-      border: 1.5px solid rgba(245, 196, 81, 0.7);
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-      margin-bottom: 10px;
-    }
-
-    .runway-dashes {
-      position: absolute;
-      bottom: 6px;
-      left: 16px;
-      right: 16px;
-      height: 2px;
-      background: repeating-linear-gradient(90deg, rgba(247, 212, 104, 0.5) 0 8px, transparent 8px 16px);
-    }
-
-    .runway-word-mask {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      width: 170px;
-    }
-
-    .runway-word {
-      font-family: 'Cinzel', serif;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.24em;
-      color: var(--gold-bright);
-      text-shadow: 0 0 10px rgba(247, 212, 104, 0.65);
-      clip-path: inset(0 100% 0 0);
-      animation: scratchTextCycle 6s linear infinite;
-    }
-
-    @keyframes scratchTextCycle {
-      0%, 10% { clip-path: inset(0 100% 0 0); }
-      38%, 54% { clip-path: inset(0 0% 0 0); }
-      82%, 100% { clip-path: inset(0 0% 0 100%); }
-    }
-
-    .anim-car {
-      position: absolute;
-      left: -46px;
-      top: 7px;
-      width: 42px;
-      height: 24px;
-      animation: carWriteCycle 6s linear infinite;
-      z-index: 3;
-    }
-
-    @keyframes carWriteCycle {
-      0% { left: -46px; opacity: 1; }
-      44% { left: 102%; opacity: 1; }
-      45%, 100% { left: 105%; opacity: 0; }
-    }
-
-    .anim-plane {
-      position: absolute;
-      left: -48px;
-      top: 6px;
-      width: 44px;
-      height: 28px;
-      animation: planeEraseCycle 6s linear infinite;
-      z-index: 4;
-    }
-
-    @keyframes planeEraseCycle {
-      0%, 48% { left: -48px; opacity: 0; }
-      50% { left: -44px; opacity: 1; }
-      92% { left: 102%; opacity: 1; }
-      95%, 100% { left: 105%; opacity: 0; }
-    }
-
-    .foil-hint-pill {
-      background: rgba(7, 17, 36, 0.92);
-      border: 1px solid rgba(245, 196, 81, 0.6);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Card Bottom Status Bar */
-    .card-bottom-meta {
+    .card-bottom-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 6px 2px;
+      padding: 11px 4px 2px;
       font-size: 11.5px;
       font-weight: 600;
-      color: #CBD5E1;
     }
 
-    .status-unlocked {
-      color: #4ADE80;
-      font-weight: 700;
+    .unlock-hint {
+      color: #f6d57e;
     }
 
-    /* Footer + Discreet Operator Trigger */
-    .app-footer {
+    .unlock-hint.unlocked {
+      color: #4ade80;
+    }
+
+    .reveal-percent {
+      color: #94a3b8;
+    }
+
+    .brand-tagline {
       margin-top: 16px;
-      text-align: center;
       font-size: 11.5px;
-      color: #94A3B8;
-      line-height: 1.5;
-    }
-
-    .operator-trigger {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(245, 196, 81, 0.2);
-      color: #94A3B8;
-      font-size: 10.5px;
-      cursor: pointer;
-    }
-
-    /* Hidden Operator Setup Drawer */
-    .operator-panel {
-      display: none;
-      width: 100%;
-      margin-top: 16px;
-      background: #0B1730;
-      border: 1.5px solid rgba(245, 196, 81, 0.45);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-    }
-
-    .operator-panel.open {
-      display: block;
-    }
-
-    .op-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .op-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-    }
-
-    .op-close {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: #E2E8F0;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .preset-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .preset-btn {
-      padding: 9px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      background: #122447;
-      color: #E2E8F0;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
+      color: #cbd5e1;
       text-align: center;
-    }
-
-    .preset-btn.active {
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #09152C;
-      border-color: #FDE68A;
-      font-weight: 800;
-    }
-
-    .op-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .op-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .op-field label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #CBD5E1;
-    }
-
-    .op-field input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(245, 196, 81, 0.4);
-      background: #060E20;
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .op-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .op-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      background: #13264C;
-      color: #F8FAFC;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .op-send-wa {
-      width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #16A34A, #15803D);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 99;
+      font-style: italic;
     }
   </style>
 </head>
 <body>
-  <canvas id="confettiCanvas"></canvas>
+  <div class="container">
+    <div class="brand-logo-wrap" aria-hidden="true">
+      <svg width="62" height="62" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#071324" stroke="#f59e0b" stroke-width="3"/>
+        <circle cx="50" cy="44" r="24" fill="none" stroke="url(#skyGrad)" stroke-width="2.5"/>
+        <path d="M24 52 Q50 74 78 44" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="78,44 70,43 74,50" fill="#f59e0b"/>
+        <path d="M36 46 L64 33 L56 49 L62 55 L50 51 L41 58 L44 48 Z" fill="#38bdf8"/>
+        <rect x="14" y="63" width="72" height="12" rx="3" fill="#dc2626"/>
+        <text x="50" y="71.5" text-anchor="middle" fill="#ffffff" font-size="7.3" font-weight="800" font-family="Arial, sans-serif">JAY JAGANNATH</text>
+        <text x="50" y="83" text-anchor="middle" fill="#fde047" font-size="5.5" font-weight="700" font-family="Arial, sans-serif">TRAVELS ROURKELA</text>
+      </svg>
+    </div>
 
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="brand-header">
-      <div class="header-logo-ring">
-        <canvas id="headerLogoCanvas" width="160" height="160"></canvas>
-      </div>
-      <div class="vip-pill">👑 VIP PRIVILEGE CARD</div>
-      <h1 class="brand-title">JAY JAGANNATH TRAVELS • ROURKELA</h1>
-      <p class="brand-subtitle">Scratch the golden foil below to unlock your exclusive journey credit &amp; verified travel voucher.</p>
-    </header>
+    <div class="vip-badge">
+      <span>👑</span>
+      <span>VIP PRIVILEGE CARD</span>
+    </div>
 
-    <!-- Main Card -->
-    <main class="privilege-card">
-      <div class="card-top-meta">
-        <span class="verified-badge"><span class="verified-dot"></span> JJTR VERIFIED PRIVILEGE</span>
-        <span class="serial-no" id="serialDisplay">NO. JJTR-8841</span>
+    <h1 class="main-title">JAY JAGANNATH TRAVELS •<br/>ROURKELA</h1>
+    <p class="subtitle">Scratch the golden foil below to unlock your exclusive journey credit &amp; verified travel voucher.</p>
+
+    <div class="privilege-card">
+      <div class="card-top-bar">
+        <div class="verified-status">
+          <span class="status-dot"></span>
+          <span>JJTR VERIFIED PRIVILEGE</span>
+        </div>
+        <div class="serial-number" id="serialDisplay">NO. JJTR-8841</div>
       </div>
 
       <div class="scratch-stage" id="scratchStage">
-        <!-- Revealed Reward Content -->
-        <div class="reward-layer">
-          <div class="reward-kicker">OFFICIAL PRIVILEGE REWARD</div>
+        <div class="reward-content">
+          <div class="reward-header">OFFICIAL PRIVILEGE REWARD</div>
 
-          <div class="stamp-amount-stage">
-            <!-- 156x156 Double-Ring Crimson Rubber Stamp -->
-            <svg class="rubber-stamp-svg" viewBox="0 0 160 160" aria-hidden="true">
+          <div class="stamp-wrapper">
+            <svg class="stamp-svg" viewBox="0 0 200 200" aria-hidden="true">
               <defs>
-                <path id="topArc" d="M 24,80 A 56,56 0 1,1 136,80" />
-                <path id="bottomArc" d="M 136,80 A 56,56 0 1,1 24,80" />
+                <path id="topArc" d="M 28,100 A 72,72 0 1,1 172,100" />
+                <path id="bottomArc" d="M 172,100 A 72,72 0 1,1 28,100" />
               </defs>
-              <circle cx="80" cy="80" r="74" fill="none" stroke="#B91C1C" stroke-width="3.2" stroke-dasharray="14 2 28 2 18 2" />
-              <circle cx="80" cy="80" r="67" fill="none" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="10 3" />
-              <circle cx="80" cy="80" r="45" fill="none" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="8 2" />
-              <text fill="#B91C1C" font-size="9.2" font-weight="800" letter-spacing="1.4" font-family="Plus Jakarta Sans, sans-serif">
-                <textPath href="#topArc" startOffset="50%" text-anchor="middle">• JAY JAGANNATH TRAVELS •</textPath>
+              <circle cx="100" cy="100" r="90" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="8 4"/>
+              <circle cx="100" cy="100" r="82" fill="none" stroke="#c62828" stroke-width="1.5"/>
+              <circle cx="100" cy="100" r="56" fill="none" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text fill="#c62828" font-size="11.2" font-weight="800" letter-spacing="1.6" font-family="Arial, sans-serif">
+                <textPath href="#topArc" startOffset="50%" text-anchor="middle">JAY JAGANNATH TRAVELS</textPath>
               </text>
-              <text fill="#B91C1C" font-size="9" font-weight="800" letter-spacing="1.6" font-family="Plus Jakarta Sans, sans-serif">
-                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">• ROURKELA • VERIFIED •</textPath>
+              <text fill="#c62828" font-size="11.2" font-weight="800" letter-spacing="1.8" font-family="Arial, sans-serif">
+                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">• ROURKELA • VERIFIED</textPath>
               </text>
             </svg>
 
-            <div class="amount-overlay">
-              <div class="reward-amount" id="amountDisplay">₹150</div>
-              <div class="reward-label">JOURNEY CREDIT</div>
+            <div class="stamp-center-text">
+              <div class="credit-amount" id="amountDisplay">₹150</div>
+              <div class="credit-label">JOURNEY CREDIT</div>
             </div>
           </div>
 
-          <!-- Voucher Code -->
           <div class="code-box">
-            <div class="code-text-wrap">
-              <span>CODE:</span>
-              <span class="code-value" id="codeDisplay">JJTRAIR150</span>
-            </div>
-            <button class="copy-btn" id="copyCodeBtn" type="button">📋 Copy</button>
+            <div class="code-text">CODE: <span id="codeDisplay">JJTRAIR150</span></div>
+            <button class="copy-btn" id="copyBtn" type="button">
+              <span>📋</span>
+              <span id="copyBtnText">Copy</span>
+            </button>
           </div>
 
-          <!-- Terms & Conditions -->
           <div class="terms-box">
-            <div class="terms-heading">TERMS &amp; CONDITIONS</div>
+            <div class="terms-title">TERMS &amp; CONDITIONS</div>
             <ul class="terms-list">
               <li id="termLine1">Valid for 3 days from issue on Jharsuguda / Ranchi airport or Rourkela station transfers (Min. fare ₹2,000).</li>
-              <li>One voucher per trip. Share code on WhatsApp before cab dispatch.</li>
+              <li>One voucher per trip. Share code on WhatsApp or online booking form before cab dispatch.</li>
             </ul>
           </div>
 
-          <!-- Customer Claim Buttons -->
-          <div class="claim-actions">
-            <button class="whatsapp-claim-btn" id="claimWhatsappBtn" type="button">
-              💬 Claim on WhatsApp
-            </button>
-            <button class="share-family-btn" id="shareFamilyBtn" type="button">
-              🔗 Share with Friends &amp; Family
-            </button>
-          </div>
+          <a class="btn-whatsapp" id="claimWhatsappBtn" href="#" target="_blank" rel="noopener">
+            <span>💬</span>
+            <span>Claim on WhatsApp</span>
+          </a>
+
+          <button class="btn-share" id="shareBtn" type="button">
+            <span>🔗</span>
+            <span>Share with Friends &amp; Family</span>
+          </button>
         </div>
 
-        <!-- Golden Scratch Foil Overlay -->
-        <div class="foil-overlay" id="foilOverlay">
-          <canvas id="scratchCanvas"></canvas>
-
-          <div class="foil-art-layer" id="foilArtLayer">
-            <div class="foil-logo-badge">
-              <canvas id="foilLogoCanvas" width="240" height="240"></canvas>
-            </div>
-
-            <!-- Car Writes SCRATCH & Plane Erases SCRATCH Animation -->
-            <div class="runway-strip" aria-hidden="true">
-              <div class="runway-dashes"></div>
-
-              <!-- Luxury Cab SVG -->
-              <svg class="anim-car" viewBox="0 0 64 34">
-                <rect x="6" y="14" width="50" height="12" rx="4" fill="#FFFFFF" stroke="#F5C451" stroke-width="1.5"/>
-                <path d="M16 14 L23 6 L42 6 L49 14 Z" fill="#F8FAFC" stroke="#F5C451" stroke-width="1.5"/>
-                <rect x="24" y="8" width="8" height="5" rx="1" fill="#0F172A"/>
-                <rect x="34" y="8" width="8" height="5" rx="1" fill="#0F172A"/>
-                <rect x="29" y="3" width="8" height="3" rx="1" fill="#F59E0B"/>
-                <circle cx="17" cy="27" r="4.5" fill="#0F172A" stroke="#F5C451" stroke-width="1.5"/>
-                <circle cx="46" cy="27" r="4.5" fill="#0F172A" stroke="#F5C451" stroke-width="1.5"/>
-              </svg>
-
-              <div class="runway-word-mask">
-                <span class="runway-word">SCRATCH</span>
-              </div>
-
-              <!-- Airplane SVG -->
-              <svg class="anim-plane" viewBox="0 0 64 40">
-                <path d="M6 22 L24 20 L38 6 L43 6 L34 20 L52 18 L57 12 L60 12 L57 21 L60 30 L57 30 L52 24 L34 22 L43 36 L38 36 L24 22 L6 20 Z" fill="#38BDF8" stroke="#FDE047" stroke-width="1.3"/>
-              </svg>
-            </div>
-
-            <div class="foil-hint-pill">RUB GOLDEN FOIL TO UNLOCK VIP CREDIT</div>
-          </div>
-        </div>
+        <canvas id="scratchCanvas"></canvas>
       </div>
 
-      <div class="card-bottom-meta">
-        <span id="bottomStatusText">✨ Rub foil with finger or mouse</span>
-        <span id="percentText">0% Scratched</span>
+      <div class="card-bottom-bar">
+        <div class="unlock-hint" id="unlockHint">✨ Scratch golden card to unlock</div>
+        <div class="reveal-percent" id="revealPercent">0% Revealed</div>
       </div>
-    </main>
+    </div>
 
-    <footer class="app-footer">
-      <div>Jay Jagannath Travels • Rourkela, Odisha • 24×7 Cab &amp; Outstation Desk</div>
-      <button type="button" class="operator-trigger" id="operatorToggleBtn">Operator</button>
-    </footer>
-
-    <!-- Operator Control Drawer (Hidden for Customers) -->
-    <section class="operator-panel" id="operatorPanel">
-      <div class="op-header">
-        <span class="op-title">⚙️ Operator Automatic Setup</span>
-        <button type="button" class="op-close" id="opCloseBtn">Band Karein ✕</button>
-      </div>
-
-      <div class="preset-row">
-        <button type="button" class="preset-btn active" id="preset150Btn">Airport / Station (₹150)</button>
-        <button type="button" class="preset-btn" id="preset250Btn">Family Outstation (₹250)</button>
-      </div>
-
-      <div class="op-grid">
-        <div class="op-field">
-          <label for="inputRashi">Coupon Rashi (₹) Likhein</label>
-          <input type="number" id="inputRashi" value="150" min="50" step="10" />
-        </div>
-        <div class="op-field">
-          <label for="inputMinFare">Minimum Kiraya (₹)</label>
-          <input type="number" id="inputMinFare" value="2000" min="500" step="100" />
-        </div>
-        <div class="op-field">
-          <label for="inputDays">Validity (Din)</label>
-          <input type="number" id="inputDays" value="3" min="1" max="30" />
-        </div>
-        <div class="op-field">
-          <label for="inputSerial">Serial Number</label>
-          <input type="text" id="inputSerial" value="JJTR-8841" />
-        </div>
-      </div>
-
-      <div class="op-btn-row">
-        <button type="button" class="op-btn" id="resetFoilBtn">🔄 Reset Foil</button>
-        <button type="button" class="op-btn" id="instantRevealBtn">👁️ Instant Reveal</button>
-      </div>
-      <div class="op-btn-row">
-        <button type="button" class="op-btn" id="copyCustomerLinkBtn">🔗 Copy Customer Link</button>
-        <button type="button" class="op-btn" id="nextSerialBtn">➕ Next Serial No.</button>
-      </div>
-      <button type="button" class="op-send-wa" id="sendCustomerWaBtn">📲 Customer Ko WhatsApp Par Bhejein</button>
-    </section>
+    <div class="brand-tagline">"Ham offer nahin, Ham aapka fikra karte Hain" • Jay Jagannath Travels Rourkela</div>
   </div>
 
   <script>
-    // =========================================================================
-    // === YAHAN SE EDIT KAREIN (OPERATOR SETTINGS — EASY CUSTOMIZATION) ===
-    // =========================================================================
-    const OPERATOR_CONFIG = {
-      WHATSAPP_NUMBER: "918018665229", // Jay Jagannath Travels Rourkela WhatsApp Business
-      DEFAULT_RASHI: 150,                // Default Coupon Rashi (150 ya 250)
-      AIRPORT_MIN_FARE: 2000,            // Airport / Station transfer ke liye minimum booking kiraya
-      FAMILY_MIN_FARE: 2499,             // Family / Outstation trip ke liye minimum booking kiraya
-      AIRPORT_VALID_DAYS: 3,             // Airport coupon kitne din tak valid rahega
-      FAMILY_VALID_DAYS: 5,              // Family coupon kitne din tak valid rahega
-      DEFAULT_SERIAL: "JJTR-8841"        // Shuruati Serial Number
-    };
-    // =========================================================================
+    (function () {
+      const params = new URLSearchParams(window.location.search);
 
-    // Draw high-clarity Jay Jagannath Travel Rourkela circular logo on canvas
-    function drawJJTRLogo(canvas) {
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const r = w * 0.48;
+      const rawId = params.get("id") || params.get("serial") || "JJTR-8841";
+      const serialId = rawId.trim().toUpperCase();
 
-      ctx.clearRect(0, 0, w, h);
-
-      // Deep black circle base
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fillStyle = '#070B14';
-      ctx.fill();
-      ctx.clip();
-
-      // Subtle top blue glow
-      const glow = ctx.createRadialGradient(cx, cy * 0.65, r * 0.05, cx, cy * 0.7, r * 0.75);
-      glow.addColorStop(0, 'rgba(14, 165, 233, 0.25)');
-      glow.addColorStop(1, 'rgba(7, 11, 20, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
-      // Blue Globe Arcs
-      const gx = cx * 0.96;
-      const gy = cy * 0.86;
-      const gr = r * 0.42;
-
-      ctx.strokeStyle = '#0284C7';
-      ctx.lineWidth = w * 0.028;
-      ctx.beginPath();
-      ctx.arc(gx, gy, gr, Math.PI * 0.72, Math.PI * 1.62);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(gx, gy, gr * 0.92, -Math.PI * 0.35, Math.PI * 0.42);
-      ctx.stroke();
-
-      // Globe Horizontal Latitude & Vertical Meridian
-      ctx.lineWidth = w * 0.022;
-      ctx.beginPath();
-      ctx.moveTo(gx - gr * 0.75, gy + gr * 0.05);
-      ctx.quadraticCurveTo(gx, gy - gr * 0.05, gx + gr * 0.78, gy + gr * 0.05);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(gx + gr * 0.04, gy - gr * 0.75);
-      ctx.lineTo(gx + gr * 0.04, gy + gr * 0.35);
-      ctx.stroke();
-
-      // Red Cross Accent at Bottom of Globe
-      ctx.strokeStyle = '#DC2626';
-      ctx.lineWidth = w * 0.024;
-      ctx.beginPath();
-      ctx.moveTo(gx - gr * 0.36, gy + gr * 0.42);
-      ctx.quadraticCurveTo(gx + gr * 0.04, gy + gr * 0.52, gx + gr * 0.44, gy + gr * 0.42);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(gx + gr * 0.04, gy + gr * 0.25);
-      ctx.lineTo(gx + gr * 0.04, gy + gr * 0.78);
-      ctx.stroke();
-
-      // Soaring Sky-Blue Airplane
-      ctx.save();
-      ctx.translate(cx * 1.05, cy * 0.56);
-      ctx.rotate(-0.62);
-      const planeGrad = ctx.createLinearGradient(-r * 0.55, 0, r * 0.55, 0);
-      planeGrad.addColorStop(0, '#0284C7');
-      planeGrad.addColorStop(1, '#38BDF8');
-      ctx.fillStyle = planeGrad;
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.52, 0);
-      ctx.lineTo(-r * 0.12, -r * 0.06);
-      ctx.lineTo(r * 0.06, -r * 0.34);
-      ctx.lineTo(r * 0.16, -r * 0.34);
-      ctx.lineTo(r * 0.08, -r * 0.06);
-      ctx.lineTo(r * 0.44, -r * 0.04);
-      ctx.quadraticCurveTo(r * 0.56, 0, r * 0.44, r * 0.04);
-      ctx.lineTo(r * 0.08, r * 0.06);
-      ctx.lineTo(r * 0.16, r * 0.30);
-      ctx.lineTo(r * 0.06, r * 0.30);
-      ctx.lineTo(-r * 0.12, r * 0.06);
-      ctx.lineTo(-r * 0.45, r * 0.14);
-      ctx.lineTo(-r * 0.52, r * 0.14);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-
-      // Golden Swoosh Curved Arrow
-      const arrowGrad = ctx.createLinearGradient(cx - r * 0.65, cy, cx + r * 0.68, cy - r * 0.2);
-      arrowGrad.addColorStop(0, '#B45309');
-      arrowGrad.addColorStop(0.55, '#F59E0B');
-      arrowGrad.addColorStop(1, '#FDE047');
-
-      ctx.strokeStyle = arrowGrad;
-      ctx.lineWidth = w * 0.042;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(cx - r * 0.62, cy - r * 0.02);
-      ctx.quadraticCurveTo(cx - r * 0.12, cy + r * 0.56, cx + r * 0.56, cy - r * 0.14);
-      ctx.stroke();
-
-      // Arrowhead
-      ctx.fillStyle = '#FDE047';
-      ctx.beginPath();
-      ctx.moveTo(cx + r * 0.65, cy - r * 0.25);
-      ctx.lineTo(cx + r * 0.42, cy - r * 0.20);
-      ctx.lineTo(cx + r * 0.59, cy - r * 0.02);
-      ctx.closePath();
-      ctx.fill();
-
-      // Crimson Red Banner for JAY JAGANNATH
-      const bannerY = cy + r * 0.26;
-      const bannerH = r * 0.27;
-      const bannerW = r * 1.56;
-      ctx.fillStyle = '#DC2626';
-      ctx.fillRect(cx - bannerW / 2, bannerY, bannerW, bannerH);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 ${Math.round(w * 0.095)}px "Cinzel", serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('JAY JAGANNATH', cx, bannerY + bannerH * 0.54);
-
-      // Golden Sub-brand TRAVEL ROURKELA
-      ctx.fillStyle = '#FACC15';
-      ctx.font = `800 ${Math.round(w * 0.068)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillText('TRAVEL ROURKELA', cx, bannerY + bannerH + r * 0.15);
-
-      ctx.restore();
-    }
-
-    // State Management
-    const params = new URLSearchParams(window.location.search);
-    const initialRashi = parseInt(params.get('amount') || params.get('tier') || OPERATOR_CONFIG.DEFAULT_RASHI, 10) || 150;
-    const isFamilyDefault = initialRashi >= 200;
-
-    let state = {
-      rashi: initialRashi,
-      minFare: parseInt(params.get('min'), 10) || (isFamilyDefault ? OPERATOR_CONFIG.FAMILY_MIN_FARE : OPERATOR_CONFIG.AIRPORT_MIN_FARE),
-      days: parseInt(params.get('days'), 10) || (isFamilyDefault ? OPERATOR_CONFIG.FAMILY_VALID_DAYS : OPERATOR_CONFIG.AIRPORT_VALID_DAYS),
-      serial: params.get('serial') || OPERATOR_CONFIG.DEFAULT_SERIAL,
-      isRevealed: false
-    };
-
-    // DOM Elements
-    const amountDisplay = document.getElementById('amountDisplay');
-    const codeDisplay = document.getElementById('codeDisplay');
-    const termLine1 = document.getElementById('termLine1');
-    const serialDisplay = document.getElementById('serialDisplay');
-    const inputRashi = document.getElementById('inputRashi');
-    const inputMinFare = document.getElementById('inputMinFare');
-    const inputDays = document.getElementById('inputDays');
-    const inputSerial = document.getElementById('inputSerial');
-    const preset150Btn = document.getElementById('preset150Btn');
-    const preset250Btn = document.getElementById('preset250Btn');
-
-    function getVoucherCode(rashi) {
-      if (rashi === 150) return 'JJTRAIR150';
-      if (rashi === 250) return 'JJTRFAM250';
-      return (rashi >= 200 ? 'JJTRFAM' : 'JJTRAIR') + rashi;
-    }
-
-    function formatINR(num) {
-      return Number(num).toLocaleString('en-IN');
-    }
-
-    function renderCouponData() {
-      const code = getVoucherCode(state.rashi);
-      const isFamily = state.rashi >= 200;
-      const tripScope = isFamily
-        ? 'direct outstation round-trip & family cab bookings from Rourkela'
-        : 'Jharsuguda / Ranchi airport or Rourkela station transfers';
-
-      amountDisplay.textContent = `₹${state.rashi}`;
-      codeDisplay.textContent = code;
-      serialDisplay.textContent = `NO. ${state.serial}`;
-      termLine1.textContent = `Valid for ${state.days} days from issue on ${tripScope} (Min. fare ₹${formatINR(state.minFare)}).`;
-
-      inputRashi.value = state.rashi;
-      inputMinFare.value = state.minFare;
-      inputDays.value = state.days;
-      inputSerial.value = state.serial;
-
-      preset150Btn.classList.toggle('active', state.rashi < 200);
-      preset250Btn.classList.toggle('active', state.rashi >= 200);
-    }
-
-    // Automatic Rashi handler
-    inputRashi.addEventListener('input', () => {
-      const val = parseInt(inputRashi.value, 10);
-      if (!val || val <= 0) return;
-      state.rashi = val;
-      if (val >= 200) {
-        state.minFare = OPERATOR_CONFIG.FAMILY_MIN_FARE;
-        state.days = OPERATOR_CONFIG.FAMILY_VALID_DAYS;
-      } else {
-        state.minFare = OPERATOR_CONFIG.AIRPORT_MIN_FARE;
-        state.days = OPERATOR_CONFIG.AIRPORT_VALID_DAYS;
-      }
-      renderCouponData();
-    });
-
-    inputMinFare.addEventListener('input', () => {
-      const val = parseInt(inputMinFare.value, 10);
-      if (val > 0) {
-        state.minFare = val;
-        renderCouponData();
-      }
-    });
-
-    inputDays.addEventListener('input', () => {
-      const val = parseInt(inputDays.value, 10);
-      if (val > 0) {
-        state.days = val;
-        renderCouponData();
-      }
-    });
-
-    inputSerial.addEventListener('input', () => {
-      state.serial = inputSerial.value.trim() || OPERATOR_CONFIG.DEFAULT_SERIAL;
-      renderCouponData();
-    });
-
-    preset150Btn.addEventListener('click', () => {
-      state.rashi = 150;
-      state.minFare = OPERATOR_CONFIG.AIRPORT_MIN_FARE;
-      state.days = OPERATOR_CONFIG.AIRPORT_VALID_DAYS;
-      renderCouponData();
-    });
-
-    preset250Btn.addEventListener('click', () => {
-      state.rashi = 250;
-      state.minFare = OPERATOR_CONFIG.FAMILY_MIN_FARE;
-      state.days = OPERATOR_CONFIG.FAMILY_VALID_DAYS;
-      renderCouponData();
-    });
-
-    // Interactive Scratch Foil Engine
-    const scratchStage = document.getElementById('scratchStage');
-    const foilOverlay = document.getElementById('foilOverlay');
-    const foilArtLayer = document.getElementById('foilArtLayer');
-    const scratchCanvas = document.getElementById('scratchCanvas');
-    const sCtx = scratchCanvas.getContext('2d');
-    const bottomStatusText = document.getElementById('bottomStatusText');
-    const percentText = document.getElementById('percentText');
-
-    let isDrawing = false;
-    let lastX = 0;
-    let lastY = 0;
-
-    function initFoilCanvas() {
-      const rect = scratchStage.getBoundingClientRect();
-      scratchCanvas.width = rect.width;
-      scratchCanvas.height = rect.height;
-
-      const w = scratchCanvas.width;
-      const h = scratchCanvas.height;
-
-      sCtx.globalCompositeOperation = 'source-over';
-
-      // Rich Royal Navy & Metallic Gold Diagonal Foil
-      const foilGrad = sCtx.createLinearGradient(0, 0, w, h);
-      foilGrad.addColorStop(0, '#0E234B');
-      foilGrad.addColorStop(0.28, '#D49B27');
-      foilGrad.addColorStop(0.5, '#F9DC78');
-      foilGrad.addColorStop(0.72, '#C88D1E');
-      foilGrad.addColorStop(1, '#0B1C3D');
-      sCtx.fillStyle = foilGrad;
-      sCtx.fillRect(0, 0, w, h);
-
-      // Subtle diagonal metallic lines
-      sCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-      sCtx.lineWidth = 1.5;
-      for (let i = -h; i < w + h; i += 14) {
-        sCtx.beginPath();
-        sCtx.moveTo(i, 0);
-        sCtx.lineTo(i + h * 0.65, h);
-        sCtx.stroke();
+      let amount = 150;
+      const kVal = parseInt(params.get("k"), 10);
+      if (!isNaN(kVal) && kVal > 13 && (kVal - 13) % 7 === 0) {
+        amount = (kVal - 13) / 7;
+      } else if (params.get("amount")) {
+        const fallbackAmt = parseInt(params.get("amount"), 10);
+        if (!isNaN(fallbackAmt) && fallbackAmt > 0) amount = fallbackAmt;
       }
 
-      // Inner Gold Frame
-      sCtx.strokeStyle = 'rgba(255, 243, 184, 0.65)';
-      sCtx.lineWidth = 2;
-      sCtx.strokeRect(10, 10, w - 20, h - 20);
+      const dParam = parseInt(params.get("d") || params.get("days"), 10);
+      const validDays = !isNaN(dParam) && dParam > 0 ? dParam : (amount >= 200 ? 5 : 3);
+      const expDate = (params.get("exp") || "").trim();
 
-      state.isRevealed = false;
-      foilOverlay.classList.remove('revealed');
-      foilArtLayer.style.opacity = '1';
-      bottomStatusText.textContent = '✨ Rub foil with finger or mouse';
-      bottomStatusText.classList.remove('status-unlocked');
-      percentText.textContent = '0% Scratched';
-    }
+      const mParam = parseInt(params.get("m") || params.get("min"), 10);
+      const isFamilyOrLocal = amount >= 200 || validDays >= 5;
+      const minFare = !isNaN(mParam) && mParam > 0 ? mParam : (isFamilyOrLocal ? 2500 : 2000);
 
-    function getPos(e) {
-      const rect = scratchCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
-    }
+      const customCode = (params.get("code") || "").trim().toUpperCase();
+      const voucherCode = customCode || ((isFamilyOrLocal ? "JJTRFAM" : "JJTRAIR") + amount);
 
-    function scratchAt(x, y) {
-      if (state.isRevealed) return;
-      sCtx.globalCompositeOperation = 'destination-out';
-      sCtx.lineJoin = 'round';
-      sCtx.lineCap = 'round';
-      sCtx.lineWidth = 44;
-
-      sCtx.beginPath();
-      sCtx.moveTo(lastX, lastY);
-      sCtx.lineTo(x, y);
-      sCtx.stroke();
-
-      lastX = x;
-      lastY = y;
-      foilArtLayer.style.opacity = '0.28';
-      updateScratchPercent();
-    }
-
-    function updateScratchPercent() {
-      const w = scratchCanvas.width;
-      const h = scratchCanvas.height;
-      const imgData = sCtx.getImageData(0, 0, w, h).data;
-      let cleared = 0;
-      const step = 32;
-      let total = 0;
-      for (let i = 3; i < imgData.length; i += step) {
-        total++;
-        if (imgData[i] < 128) cleared++;
+      document.getElementById("serialDisplay").textContent = "NO. " + serialId;
+      const amountEl = document.getElementById("amountDisplay");
+      amountEl.textContent = "₹" + amount;
+      if (String(amount).length >= 4) {
+        amountEl.classList.add("small-digits");
       }
-      const pct = Math.min(100, Math.round((cleared / total) * 100));
-      percentText.textContent = `${pct}% Scratched`;
+      document.getElementById("codeDisplay").textContent = voucherCode;
 
-      if (pct >= 45 && !state.isRevealed) {
-        revealReward();
-      }
-    }
+      const formattedMin = minFare.toLocaleString("en-IN");
+      const serviceScope = isFamilyOrLocal
+        ? "local sightseeing or outstation cab bookings"
+        : "Jharsuguda / Ranchi airport or Rourkela station transfers";
+      const validityText = expDate
+        ? "Valid till " + expDate + " (" + validDays + " days)"
+        : "Valid for " + validDays + " days from issue";
 
-    function revealReward() {
-      state.isRevealed = true;
-      foilOverlay.classList.add('revealed');
-      bottomStatusText.textContent = '✓ VIP Credit Unlocked!';
-      bottomStatusText.classList.add('status-unlocked');
-      percentText.textContent = '100% Revealed';
-      launchGoldenConfetti();
-    }
+      document.getElementById("termLine1").textContent =
+        validityText + " on " + serviceScope + " (Min. fare ₹" + formattedMin + ").";
 
-    scratchCanvas.addEventListener('mousedown', (e) => {
-      isDrawing = true;
-      const pos = getPos(e);
-      lastX = pos.x;
-      lastY = pos.y;
-      scratchAt(pos.x, pos.y);
-    });
+      const waBusinessNumber = "918018665229";
+      const claimMsg =
+        "Namaste Jay Jagannath Travels Rourkela! Maine apna VIP Scratch Card unlock kiya hai.\n" +
+        "• Card ID: " + serialId + "\n" +
+        "• Coupon Code: " + voucherCode + "\n" +
+        "• Journey Credit: Rs." + amount + "\n" +
+        "Kripya meri cab booking mein ise apply karein.";
+      document.getElementById("claimWhatsappBtn").href =
+        "https://wa.me/" + waBusinessNumber + "?text=" + encodeURIComponent(claimMsg);
 
-    window.addEventListener('mousemove', (e) => {
-      if (!isDrawing) return;
-      const pos = getPos(e);
-      scratchAt(pos.x, pos.y);
-    });
-
-    window.addEventListener('mouseup', () => { isDrawing = false; });
-
-    scratchCanvas.addEventListener('touchstart', (e) => {
-      isDrawing = true;
-      const pos = getPos(e);
-      lastX = pos.x;
-      lastY = pos.y;
-      scratchAt(pos.x, pos.y);
-    }, { passive: true });
-
-    scratchCanvas.addEventListener('touchmove', (e) => {
-      if (!isDrawing) return;
-      const pos = getPos(e);
-      scratchAt(pos.x, pos.y);
-    }, { passive: true });
-
-    scratchCanvas.addEventListener('touchend', () => { isDrawing = false; });
-
-    // Golden Confetti Celebration
-    function launchGoldenConfetti() {
-      const cCanvas = document.getElementById('confettiCanvas');
-      const ctx = cCanvas.getContext('2d');
-      cCanvas.width = window.innerWidth;
-      cCanvas.height = window.innerHeight;
-
-      const pieces = Array.from({ length: 65 }, () => ({
-        x: Math.random() * cCanvas.width,
-        y: -20 - Math.random() * 140,
-        size: 5 + Math.random() * 6,
-        speedY: 2.5 + Math.random() * 3.5,
-        speedX: (Math.random() - 0.5) * 2.5,
-        color: ['#F7D468', '#F59E0B', '#FEF08A', '#B91C1C', '#FFFFFF'][Math.floor(Math.random() * 5)],
-        rot: Math.random() * 360
-      }));
-
-      let frames = 0;
-      function animateConfetti() {
-        frames++;
-        ctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-        pieces.forEach(p => {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          p.rot += 5;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          ctx.restore();
-        });
-        if (frames < 110) {
-          requestAnimationFrame(animateConfetti);
+      const copyBtn = document.getElementById("copyBtn");
+      const copyBtnText = document.getElementById("copyBtnText");
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(voucherCode).then(function () {
+            copyBtnText.textContent = "Copied!";
+            setTimeout(function () { copyBtnText.textContent = "Copy"; }, 2000);
+          });
         } else {
-          ctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+          const temp = document.createElement("textarea");
+          temp.value = voucherCode;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          copyBtnText.textContent = "Copied!";
+          setTimeout(function () { copyBtnText.textContent = "Copy"; }, 2000);
+        }
+      });
+
+      document.getElementById("shareBtn").addEventListener("click", function () {
+        const baseShareUrl = window.location.origin + window.location.pathname;
+        const shareText =
+          "Jay Jagannath Travels Rourkela — Reliable Cab & Airport Transfer Service (\"Ham offer nahin, Ham aapka fikra karte Hain\"). Check out their VIP Privilege Card: " + baseShareUrl;
+        if (navigator.share) {
+          navigator.share({
+            title: "Jay Jagannath Travels Rourkela",
+            text: shareText,
+            url: baseShareUrl
+          }).catch(function () {});
+        } else {
+          window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
+        }
+      });
+
+      const stage = document.getElementById("scratchStage");
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      const unlockHint = document.getElementById("unlockHint");
+      const revealPercentEl = document.getElementById("revealPercent");
+
+      let isDrawing = false;
+      let isRevealed = false;
+      let strokeCount = 0;
+
+      function initFoil() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#c89626");
+        grad.addColorStop(0.28, "#f7dc79");
+        grad.addColorStop(0.55, "#d8a52c");
+        grad.addColorStop(0.82, "#fae48c");
+        grad.addColorStop(1, "#b88418");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.lineWidth = 6;
+        for (let i = -h; i < w + h; i += 22) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + h * 0.65, h);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(120, 80, 10, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(12, 12, w - 24, h - 24);
+
+        const cx = w / 2;
+        const cy = h * 0.42;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+        ctx.fillStyle = "#08162b";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#fde047";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy - 5, 21, 0, Math.PI * 2);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(cx - 33, cy + 12, 66, 11);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 6.8px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("JAY JAGANNATH", cx, cy + 20);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 5.5px Arial, sans-serif";
+        ctx.fillText("TRAVEL ROURKELA", cx, cy + 30);
+        ctx.restore();
+
+        const pillW = Math.min(260, w - 48);
+        const pillH = 34;
+        const pillX = (w - pillW) / 2;
+        const pillY = h * 0.65;
+
+        ctx.fillStyle = "#0b1e38";
+        roundRect(ctx, pillX, pillY, pillW, pillH, 17);
+        ctx.fill();
+
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pillX + 18, pillY + pillH / 2);
+        ctx.lineTo(pillX + pillW - 42, pillY + pillH / 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 16px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✈", pillX + pillW - 24, pillY + pillH / 2 + 6);
+
+        const btnW = Math.min(276, w - 36);
+        const btnH = 30;
+        const btnX = (w - btnW) / 2;
+        const btnY = h * 0.80;
+
+        ctx.fillStyle = "#0b1e38";
+        roundRect(ctx, btnX, btnY, btnW, btnH, 15);
+        ctx.fill();
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 10.5px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("RUB GOLDEN FOIL TO UNLOCK VIP CREDIT", w / 2, btnY + 19);
+      }
+
+      function roundRect(context, x, y, width, height, radius) {
+        context.beginPath();
+        context.moveTo(x + radius, y);
+        context.lineTo(x + width - radius, y);
+        context.quadraticCurveTo(x + width, y, x + width, y + radius);
+        context.lineTo(x + width, y + height - radius);
+        context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        context.lineTo(x + radius, y + height);
+        context.quadraticCurveTo(x, y + height, x, y + height - radius);
+        context.lineTo(x, y + radius);
+        context.quadraticCurveTo(x, y, x + radius, y);
+        context.closePath();
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || isRevealed) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokeCount++;
+        if (strokeCount % 6 === 0) {
+          checkRevealProgress();
         }
       }
-      animateConfetti();
-    }
 
-    // Copy Voucher Code
-    document.getElementById('copyCodeBtn').addEventListener('click', () => {
-      const code = getVoucherCode(state.rashi);
-      navigator.clipboard?.writeText(code);
-      const btn = document.getElementById('copyCodeBtn');
-      btn.textContent = '✓ Copied';
-      setTimeout(() => { btn.textContent = '📋 Copy'; }, 1800);
-    });
+      function checkRevealProgress() {
+        if (isRevealed) return;
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        const totalSamples = Math.floor(imgData.length / 64);
+        for (let i = 3; i < imgData.length; i += 64) {
+          if (imgData[i] < 128) cleared++;
+        }
+        const pct = Math.min(100, Math.round((cleared / totalSamples) * 100));
+        revealPercentEl.textContent = pct + "% Revealed";
 
-    // Claim on WhatsApp
-    document.getElementById('claimWhatsappBtn').addEventListener('click', () => {
-      const code = getVoucherCode(state.rashi);
-      const msg = `Namaste Jay Jagannath Travels Rourkela! Maine apna VIP Privilege Card (${state.serial}) scratch kiya hai.\n\n• Credit Amount: ₹${state.rashi} Journey Credit\n• Voucher Code: ${code}\n• Min. Booking Fare: ₹${formatINR(state.minFare)}\n\nKripya meri cab booking par yeh privilege credit apply karein.`;
-      window.open(`https://wa.me/${OPERATOR_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    // Share with Friends & Family
-    document.getElementById('shareFamilyBtn').addEventListener('click', () => {
-      const shareUrl = window.location.href.split('?')[0];
-      const msg = `Jay Jagannath Travels Rourkela — VIP Cab & Outstation Service (24x7).\nApna VIP Privilege Scratch Card kholne ke liye link dekhein: ${shareUrl}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    // Operator Drawer Toggle & Controls
-    const operatorPanel = document.getElementById('operatorPanel');
-    if (params.get('mode') === 'operator') {
-      operatorPanel.classList.add('open');
-    }
-
-    document.getElementById('operatorToggleBtn').addEventListener('click', () => {
-      operatorPanel.classList.toggle('open');
-      operatorPanel.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.getElementById('opCloseBtn').addEventListener('click', () => {
-      operatorPanel.classList.remove('open');
-    });
-
-    document.getElementById('resetFoilBtn').addEventListener('click', initFoilCanvas);
-    document.getElementById('instantRevealBtn').addEventListener('click', revealReward);
-
-    document.getElementById('nextSerialBtn').addEventListener('click', () => {
-      const match = state.serial.match(/(\d+)$/);
-      if (match) {
-        const nextNum = String(parseInt(match[1], 10) + 1).padStart(match[1].length, '0');
-        state.serial = state.serial.replace(/\d+$/, nextNum);
-      } else {
-        state.serial = state.serial + '-2';
+        if (pct >= 42) {
+          isRevealed = true;
+          canvas.classList.add("revealed");
+          unlockHint.textContent = "✓ VIP Credit Unlocked!";
+          unlockHint.classList.add("unlocked");
+          revealPercentEl.textContent = "100% Revealed";
+        }
       }
-      renderCouponData();
-    });
 
-    function buildCustomerLink() {
-      const base = window.location.href.split('?')[0];
-      return `${base}?amount=${state.rashi}&min=${state.minFare}&days=${state.days}&serial=${encodeURIComponent(state.serial)}`;
-    }
+      canvas.addEventListener("mousedown", function (e) { isDrawing = true; scratch(e); });
+      window.addEventListener("mousemove", scratch);
+      window.addEventListener("mouseup", function () { isDrawing = false; });
 
-    document.getElementById('copyCustomerLinkBtn').addEventListener('click', () => {
-      const link = buildCustomerLink();
-      navigator.clipboard?.writeText(link);
-      const btn = document.getElementById('copyCustomerLinkBtn');
-      btn.textContent = '✓ Link Copied!';
-      setTimeout(() => { btn.textContent = '🔗 Copy Customer Link'; }, 1800);
-    });
+      canvas.addEventListener("touchstart", function (e) { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener("touchmove", scratch, { passive: false });
+      canvas.addEventListener("touchend", function () { isDrawing = false; });
 
-    document.getElementById('sendCustomerWaBtn').addEventListener('click', () => {
-      const link = buildCustomerLink();
-      const msg = `🙏 Namaste! *Jay Jagannath Travels Rourkela* ki taraf se aapke liye ek vishesh *VIP Privilege Scratch Card* (${state.serial}) bheja gaya hai.\n\nCard ghis kar apna *₹${state.rashi} Journey Credit* unlock karein:\n${link}\n\n_"हम ऑफर नहीं देते, हम आपकी फिक्र करते हैं"_`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    // Initialize Logos, Text & Foil on Load
-    window.addEventListener('load', () => {
-      drawJJTRLogo(document.getElementById('headerLogoCanvas'));
-      drawJJTRLogo(document.getElementById('foilLogoCanvas'));
-      renderCouponData();
-      setTimeout(initFoilCanvas, 60);
-    });
+      initFoil();
+    })();
   </script>
 </body>
 </html>
