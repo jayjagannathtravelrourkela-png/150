@@ -420,10 +420,8 @@
           </linearGradient>
         </defs>
 
-        <!-- Dark Circular Background -->
         <circle cx="100" cy="100" r="97" fill="#07090f" stroke="#8fa192" stroke-width="2.5"/>
 
-        <!-- Blue Globe Grid Lines -->
         <g fill="none" stroke="#0369a1" stroke-width="4.2" stroke-linecap="round">
           <path d="M 88,43 A 42,42 0 1,0 128,98" />
           <path d="M 84,45 C 65,62 65,98 86,115" />
@@ -432,21 +430,16 @@
           <path d="M 66,94 Q 95,88 122,95" />
         </g>
 
-        <!-- Red Accent Meridian Cross at Bottom of Globe -->
         <path d="M 96,86 L 96,115 M 82,99 Q 96,103 112,98" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" fill="none"/>
 
-        <!-- Sleek Blue Airplane Flying Up-Right -->
         <path d="M 65,76 L 96,52 L 82,36 L 92,34 L 111,43 L 136,24 C 143,19 149,21 144,28 L 118,52 L 122,68 L 114,72 L 106,57 L 82,76 L 85,86 L 78,89 L 73,80 L 63,83 Z" fill="url(#planeGrad)"/>
 
-        <!-- Golden Curved Swoosh Arrow Below Globe -->
         <path d="M 56,88 C 56,126 112,134 150,76" fill="none" stroke="url(#swooshGrad)" stroke-width="8" stroke-linecap="round"/>
         <path d="M 78,123 C 106,129 132,115 148,86" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
         <polygon points="156,64 137,74 156,85" fill="#facc15"/>
 
-        <!-- Purple-Maroon Horizontal Glow Bar -->
         <rect x="14" y="128" width="172" height="24" fill="url(#ribbonGlow)"/>
 
-        <!-- Serif Brand Title -->
         <text x="100" y="146" text-anchor="middle" fill="#f8fafc" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="700" letter-spacing="0.4">JAY JAGANNATH</text>
         <text x="100" y="168" text-anchor="middle" fill="#facc15" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" letter-spacing="0.5">TRAVEL ROURKELA</text>
       </svg>
@@ -668,9 +661,8 @@
         context.scale(pulse, pulse);
 
         const r = 68;
-        const s = r / 100; // Scale relative to 200x200 emblem
+        const s = r / 100;
 
-        // Dark Circular Badge with Outer Sage-Silver Rim
         context.shadowColor = "rgba(7, 9, 15, 0.5)";
         context.shadowBlur = 14;
         context.beginPath();
@@ -687,7 +679,6 @@
         context.scale(s, s);
         context.translate(-100, -100);
 
-        // Blue Globe Grid Arcs
         context.strokeStyle = "#0284c7";
         context.lineWidth = 4.5;
         context.lineCap = "round";
@@ -716,7 +707,6 @@
         context.quadraticCurveTo(95, 87, 123, 94);
         context.stroke();
 
-        // Red Accent Cross at Bottom of Globe
         context.strokeStyle = "#dc2626";
         context.lineWidth = 4.5;
         context.beginPath();
@@ -726,7 +716,6 @@
         context.quadraticCurveTo(96, 103, 113, 98);
         context.stroke();
 
-        // Sleek Sky-Blue Airplane Flying Up-Right
         const pGrad = context.createLinearGradient(63, 86, 146, 22);
         pGrad.addColorStop(0, "#0284c7");
         pGrad.addColorStop(0.6, "#0ea5e9");
@@ -752,7 +741,6 @@
         context.closePath();
         context.fill();
 
-        // Golden Curved Swoosh Arrow Below Globe
         const swGrad = context.createLinearGradient(54, 100, 155, 64);
         swGrad.addColorStop(0, "#b45309");
         swGrad.addColorStop(0.55, "#eab308");
@@ -780,7 +768,6 @@
         context.closePath();
         context.fill();
 
-        // Purple-Maroon Glowing Horizontal Bar
         const ribGrad = context.createLinearGradient(14, 140, 186, 140);
         ribGrad.addColorStop(0, "rgba(7, 9, 15, 0)");
         ribGrad.addColorStop(0.22, "rgba(88, 12, 80, 0.95)");
@@ -790,7 +777,6 @@
         context.fillStyle = ribGrad;
         context.fillRect(14, 128, 172, 24);
 
-        // Serif Brand Text
         context.fillStyle = "#f8fafc";
         context.font = "700 17.5px Georgia, 'Times New Roman', serif";
         context.textAlign = "center";
@@ -809,7 +795,6 @@
         context.save();
         context.translate(x, y);
 
-        // Headlight beam
         const beam = context.createLinearGradient(14, 0, 32, 0);
         beam.addColorStop(0, "rgba(253, 224, 71, 0.65)");
         beam.addColorStop(1, "rgba(253, 224, 71, 0)");
@@ -822,12 +807,10 @@
         context.closePath();
         context.fill();
 
-        // Car body
         roundRect(context, -15, -3.5, 30, 9.5, 3.5);
         context.fillStyle = "#facc15";
         context.fill();
 
-        // Cabin roof
         context.fillStyle = "#f59e0b";
         context.beginPath();
         context.moveTo(-10, -3.5);
@@ -837,11 +820,9 @@
         context.closePath();
         context.fill();
 
-        // Windows
         context.fillStyle = "#08162b";
         context.fillRect(-4, -9, 8.5, 4.2);
 
-        // Wheels
         context.fillStyle = "#ffffff";
         context.beginPath();
         context.arc(-8, 6.2, 3.5, 0, Math.PI * 2);
@@ -856,37 +837,113 @@
         context.restore();
       }
 
-      // Flight (Airplane) Facing Left (Erases "SCRATCH NOW" Right -> Left)
-      function drawPlaneLeft(context, x, y) {
+      // Realistic Commercial Passenger Flight Facing Left (Erases "SCRATCH NOW" Right -> Left)
+      function drawPassengerFlightLeft(context, x, y) {
         context.save();
         context.translate(x, y);
 
-        // Jet trail glow on right
-        const trail = context.createLinearGradient(12, 0, 34, 0);
-        trail.addColorStop(0, "rgba(56, 189, 248, 0.6)");
+        // Soft sky-blue air stream behind tail (right side)
+        const trail = context.createLinearGradient(22, 0, 50, 0);
+        trail.addColorStop(0, "rgba(56, 189, 248, 0.58)");
         trail.addColorStop(1, "rgba(56, 189, 248, 0)");
         context.fillStyle = trail;
-        context.fillRect(10, -2.5, 24, 5);
+        context.fillRect(21, -2, 29, 4);
 
-        // Fuselage pointing Left
+        // Upper (far) swept aircraft wing
+        context.fillStyle = "#0284c7";
+        context.beginPath();
+        context.moveTo(-3, -3.5);
+        context.lineTo(8, -15.5);
+        context.lineTo(12.5, -15.5);
+        context.lineTo(6, -3.5);
+        context.closePath();
+        context.fill();
+
+        // Tall Vertical Tail Fin at rear right
+        context.fillStyle = "#0ea5e9";
+        context.beginPath();
+        context.moveTo(13, -2.5);
+        context.lineTo(20.5, -15);
+        context.lineTo(24.5, -15);
+        context.lineTo(22.5, -1.2);
+        context.closePath();
+        context.fill();
+
+        // Gold stripe on tail fin
+        context.strokeStyle = "#facc15";
+        context.lineWidth = 1.8;
+        context.beginPath();
+        context.moveTo(17, -8);
+        context.lineTo(23.5, -8);
+        context.stroke();
+
+        // Rear horizontal tail stabilizer
         context.fillStyle = "#38bdf8";
         context.beginPath();
-        context.moveTo(-16, 0);
-        context.lineTo(11, -9);
-        context.lineTo(5, 0);
-        context.lineTo(11, 9);
+        context.moveTo(16, 1);
+        context.lineTo(24.5, 6);
+        context.lineTo(25.5, 3.8);
+        context.lineTo(20.5, 0);
         context.closePath();
         context.fill();
 
-        // Swept wings
+        // White Commercial Passenger Fuselage (Rounded Nose on Left -> Tapered Tail on Right)
         context.fillStyle = "#ffffff";
         context.beginPath();
-        context.moveTo(-5, 0);
-        context.lineTo(3, -12.5);
-        context.lineTo(1, 0);
-        context.lineTo(3, 12.5);
+        context.moveTo(-24, 0.5);
+        context.bezierCurveTo(-24, -4, -17.5, -5.2, -10, -5.2);
+        context.lineTo(14, -4);
+        context.lineTo(23.5, -1.2);
+        context.lineTo(23.5, 1.6);
+        context.lineTo(13, 4.3);
+        context.lineTo(-11, 4.8);
+        context.bezierCurveTo(-18.5, 4.8, -24, 3.4, -24, 0.5);
         context.closePath();
         context.fill();
+
+        // Sky-blue airline belly stripe
+        context.fillStyle = "#0ea5e9";
+        context.beginPath();
+        context.moveTo(-21, 2.3);
+        context.lineTo(17.5, 2.1);
+        context.lineTo(14, 4.1);
+        context.lineTo(-12, 4.6);
+        context.quadraticCurveTo(-17.5, 4.3, -21, 2.3);
+        context.closePath();
+        context.fill();
+
+        // Dark Cockpit Windshield (front-left)
+        context.fillStyle = "#08162b";
+        context.beginPath();
+        context.moveTo(-21.5, -0.5);
+        context.quadraticCurveTo(-19.5, -3.7, -14.5, -3.7);
+        context.lineTo(-14.5, -0.9);
+        context.closePath();
+        context.fill();
+
+        // Row of Passenger Cabin Windows
+        context.fillStyle = "#08162b";
+        const winX = [-10.5, -6.5, -2.5, 1.5, 5.5, 9.5];
+        for (let i = 0; i < winX.length; i++) {
+          context.fillRect(winX[i], -2.3, 2.2, 2);
+        }
+
+        // Lower (near) Main Swept Wing
+        context.fillStyle = "#38bdf8";
+        context.beginPath();
+        context.moveTo(-4.5, 1.6);
+        context.lineTo(7, 16);
+        context.lineTo(12, 16);
+        context.lineTo(5, 1.6);
+        context.closePath();
+        context.fill();
+
+        // Jet Engine Pod under Wing
+        context.fillStyle = "#e2e8f0";
+        roundRect(context, -4, 6, 9, 3.8, 1.8);
+        context.fill();
+        context.fillStyle = "#08162b";
+        context.fillRect(-4.5, 6.7, 1.8, 2.5);
 
         context.restore();
       }
@@ -899,7 +956,6 @@
         ctx.globalCompositeOperation = "source-over";
         ctx.clearRect(0, 0, w, h);
 
-        // Metallic Golden Foil Base
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, "#c89626");
         grad.addColorStop(0.28, "#f7dc79");
@@ -909,7 +965,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Diagonal Foil Sheen
         ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
         ctx.lineWidth = 6;
         for (let i = -h; i < w + h; i += 22) {
@@ -919,7 +974,6 @@
           ctx.stroke();
         }
 
-        // Inner Gold Foil Frame
         ctx.strokeStyle = "rgba(120, 80, 10, 0.35)";
         ctx.lineWidth = 2;
         ctx.strokeRect(12, 12, w - 24, h - 24);
@@ -929,18 +983,17 @@
 
         // Runway Animation Track Pill
         const pillW = Math.min(284, w - 32);
-        const pillH = 42;
+        const pillH = 44;
         const pillX = (w - pillW) / 2;
-        const pillY = h * 0.615;
+        const pillY = h * 0.612;
 
         ctx.fillStyle = "#08162b";
-        roundRect(ctx, pillX, pillY, pillW, pillH, 21);
+        roundRect(ctx, pillX, pillY, pillW, pillH, 22);
         ctx.fill();
         ctx.strokeStyle = "rgba(250, 204, 21, 0.5)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Subtle runway center guide line
         ctx.save();
         ctx.setLineDash([4, 6]);
         ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
@@ -951,10 +1004,10 @@
         ctx.stroke();
         ctx.restore();
 
-        const trackStart = pillX + 24;
-        const trackEnd = pillX + pillW - 24;
+        const trackStart = pillX + 28;
+        const trackEnd = pillX + pillW - 28;
         const trackY = pillY + pillH / 2;
-        const cycleDuration = 5200;
+        const cycleDuration = 5600;
         const t = ((now - animStart) % cycleDuration) / cycleDuration;
 
         if (t < 0.5) {
@@ -978,13 +1031,13 @@
 
           drawCarRight(ctx, carX, trackY);
         } else {
-          // PHASE 2: Flight moves Right -> Left and erases "SCRATCH NOW" behind it
+          // PHASE 2: Passenger Flight moves Right -> Left and erases "SCRATCH NOW"
           const p = (t - 0.5) / 0.5;
           const planeX = trackEnd - (trackEnd - trackStart) * p;
 
           ctx.save();
           ctx.beginPath();
-          ctx.rect(pillX + 8, pillY, Math.max(0, (planeX - 12) - (pillX + 8)), pillH);
+          ctx.rect(pillX + 8, pillY, Math.max(0, (planeX - 20) - (pillX + 8)), pillH);
           ctx.clip();
 
           ctx.fillStyle = "#fde047";
@@ -996,10 +1049,9 @@
           ctx.fillText("S C R A T C H   N O W", w / 2, trackY + 1);
           ctx.restore();
 
-          drawPlaneLeft(ctx, planeX, trackY);
+          drawPassengerFlightLeft(ctx, planeX, trackY);
         }
 
-        // Bottom Instruction Pill
         const btnW = Math.min(284, w - 32);
         const btnH = 32;
         const btnX = (w - btnW) / 2;
@@ -1015,7 +1067,6 @@
         ctx.textBaseline = "alphabetic";
         ctx.fillText("RUB GOLDEN FOIL TO UNLOCK VIP CREDIT", w / 2, btnY + 20);
 
-        // Apply Scratch Mask
         ctx.globalCompositeOperation = "destination-in";
         ctx.drawImage(maskCanvas, 0, 0, w, h);
 
@@ -1061,7 +1112,6 @@
         }
       }
 
-      // Bright Twinkling Falling Stars Celebration
       function launchTwinklingStars() {
         const cCanvas = document.getElementById("celebrationCanvas");
         const cCtx = cCanvas.getContext("2d");
